@@ -116,6 +116,14 @@ int QuasiElastic_ana(const std::string configfilename, std::string filebase="../
   else if (model == 2) std::cout << "Using model 2 [4-vector calculation] for analysis.." << std::endl;
   else { std::cerr << "Enter a valid model number! **!**" << std::endl; throw; }
 
+  // choosing nucleon type
+  TString Ntype = kin_info.Ntype;
+
+  double GEMpitch = 10.0*TMath::DegToRad();
+  TVector3 GEMzaxis(-sin(GEMpitch),0,cos(GEMpitch));
+  TVector3 GEMyaxis(0,1,0);
+  TVector3 GEMxaxis = (GEMyaxis.Cross(GEMzaxis)).Unit();
+
   // setting up global cuts
   TCut globalcut = kin_info.globalcut;
   TTreeFormula *GlobalCut = new TTreeFormula("GlobalCut", globalcut, C);
@@ -292,6 +300,7 @@ int QuasiElastic_ana(const std::string configfilename, std::string filebase="../
   TTree *Tout = new TTree("Tout", "");
   int T_runnum;         Tout->Branch("runnum", &T_runnum, "runnum/I");
   TDatime T_datetime;   Tout->Branch("datetime", "TDatime", &T_datetime);
+  double T_epoch_utc;   Tout->Branch("epoch_utc", &T_epoch_utc, "epoch_utc/D");
   //cuts
   bool WCut;            Tout->Branch("WCut", &WCut, "WCut/B");
   bool pCut;            Tout->Branch("pCut", &pCut, "pCut/B");
@@ -430,8 +439,7 @@ int QuasiElastic_ana(const std::string configfilename, std::string filebase="../
       int start_event = nevent;
       int max_check = std::min((int)C->GetTree()->GetEntries() - 100, 8000);
 
-      int start_event = nevent;
-      while (C->GetEntry(start_event++) && start_event < nevent + max_events)
+      while (C->GetEntry(start_event++) && start_event < nevent + max_check)
       {
 	       if(IHWP == 1 || IHWP == -1) IHWP_run = IHWP;
       }
@@ -495,20 +503,20 @@ int QuasiElastic_ana(const std::string configfilename, std::string filebase="../
     T_rawcur2x = rawcur2x;
     T_rawcur2y = rawcur2y;
 
-    size_t j   = evnum_T; //up(evnum_T);        // first EPICS evnum > current event
-    size_t idx = (j==0) ? 0 : j-1;    // take the latest EPICS sample <= event evnum
+    //size_t j   = evnum_T; //up(evnum_T);        // first EPICS evnum > current event
+    //size_t idx = (j==0) ? 0 : j-1;    // take the latest EPICS sample <= event evnum
 
     double pMeV = 0.0;
 
-     if (epics_HALLA_p.size()>0)
-     {
-       if(idx >= epics_HALLA_p.size()) idx = epics_HALLA_p.size()-1;
-       pMeV = epics_HALLA_p[idx];
-     }
-     else
-     {
+     //if (epics_HALLA_p.size()>0)
+     //{
+       //if(idx >= epics_HALLA_p.size()) idx = epics_HALLA_p.size()-1;
+       //pMeV = epics_HALLA_p[idx];
+     //}
+     //else
+     //{
        pMeV= sbsconf.GetEbeam() * 1000;
-     }
+     //}
 
      double ebeam = pMeV/1000.0;
 
@@ -662,11 +670,10 @@ int QuasiElastic_ana(const std::string configfilename, std::string filebase="../
   cout << " Output file : " << outFile << endl;
   cout << "------" << endl << endl;
 
-  sw->Stop();
-  cout << "CPU time elapsed = " << sw->CpuTime() << " s. Real time = " << sw->RealTime() << " s. " << endl << endl;
+  sw.Stop();
+  //cout << "CPU time elapsed = " << sw->CpuTime() << " s. Real time = " << sw->RealTime() << " s. " << endl << endl;
 
   fout->Write();
-  sw->Delete();
 
   fout->Close();
   if (GlobalCut) delete GlobalCut;
