@@ -287,7 +287,6 @@ int QuasiElastic_ana(const std::string configfilename, std::string filebase="../
 
   TString outFile = Form("%s/QE_Parse_pass3_%s_sbs%dp_nucleon_%s_model%d.root", outDir.Data(), conf.Data(), sbsconf.GetSBSmag(), kin_info.Ntype.Data(), kin_info.model);
   TFile *fout = new TFile(outFile, "RECREATE");
-  TTree *Tout = new TTree("Tout", "");
 
   // Defining interesting ROOT tree branches
   TTree *Tout = new TTree("Tout", "");
