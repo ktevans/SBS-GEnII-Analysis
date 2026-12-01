@@ -213,16 +213,16 @@ void SimDataComp(int kin)
   T_out->Branch("helicity",   &helicity_out,   "helicity/I");
 
   //*************GEN2*************
-  //int numberBins = 185;
-  //int asymBinning = 96;
+  int numberBins = 185;
+  int asymBinning = 96;
 
   //*************GEN3*************
   //int numberBins = 210;
   //int asymBinning = 50;
 
   //*************GEN4a************
-  int numberBins = 200;
-  int asymBinning = 90;
+  //int numberBins = 200;
+  //int asymBinning = 90;
 
   TChain* T_data = new TChain("T_data");
   T_data->Add(data_file);
@@ -417,14 +417,14 @@ void SimDataComp(int kin)
   FitFunc->SetNpx(numberBins);
 
   //----- GEN2 -----
-  //double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
-  //FitFunc->SetParameters(startpar);
-  //FitFunc->SetParLimits(0,0.0,100);   // proton scale
-  //FitFunc->SetParLimits(1,-4.0,4.0);  // proton shift
-  //FitFunc->SetParLimits(2,0.0,100);   // neutron scale
-  //FitFunc->SetParLimits(3,-4.0,4.0);  // neutron shift
-  //FitFunc->SetParLimits(4,0.06,100);  // background scale
-  //FitFunc->SetParLimits(5,-4.0,4.0);  // background shift
+  double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
+  FitFunc->SetParameters(startpar);
+  FitFunc->SetParLimits(0,0.0,100);   // proton scale
+  FitFunc->SetParLimits(1,-4.0,4.0);  // proton shift
+  FitFunc->SetParLimits(2,0.0,100);   // neutron scale
+  FitFunc->SetParLimits(3,-4.0,4.0);  // neutron shift
+  FitFunc->SetParLimits(4,0.06,100);  // background scale
+  FitFunc->SetParLimits(5,-4.0,4.0);  // background shift
 
   //----- GEN3 -----
   //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
@@ -437,14 +437,14 @@ void SimDataComp(int kin)
   //FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
 
   //----- GEN4a -----
-  double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
-  FitFunc->SetParameters(startpar);
-  FitFunc->SetParLimits(0,0.001,5.0);   // proton scale
-  FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
-  FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
-  FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
-  FitFunc->SetParLimits(4,0.001,5.0);   // background scale
-  FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
+  //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
+  //FitFunc->SetParameters(startpar);
+  //FitFunc->SetParLimits(0,0.001,5.0);   // proton scale
+  //FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
+  //FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
+  //FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
+  //FitFunc->SetParLimits(4,0.001,5.0);   // background scale
+  //FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
 
   h_data_dx->Fit(FitFunc,"0","",xmin,xmax);
 
@@ -691,14 +691,14 @@ void SimDataComp(int kin)
   AsymFitFunc->SetParameters(Asymstartpar);
 
   //Final Values - All Kinematics
-  //AsymFitFunc->SetParLimits(0,-0.1,2.0); // proton asymmetry
-  //AsymFitFunc->SetParLimits(1,0.0,0.4);  // neutron asymmetry
-  //AsymFitFunc->SetParLimits(2,-0.1,0.1); // background asymmetry
+  AsymFitFunc->SetParLimits(0,-0.1,2.0); // proton asymmetry
+  AsymFitFunc->SetParLimits(1,0.0,0.4);  // neutron asymmetry
+  AsymFitFunc->SetParLimits(2,-0.1,0.1); // background asymmetry
 
   //Testing Values
-  AsymFitFunc->SetParLimits(0,-10.0,10.0); // proton asymmetry
-  AsymFitFunc->SetParLimits(1,-0.9,0.9);  // neutron asymmetry
-  AsymFitFunc->SetParLimits(2,-0.4,0.4); // background asymmetry
+  //AsymFitFunc->SetParLimits(0,-10.0,10.0); // proton asymmetry
+  //AsymFitFunc->SetParLimits(1,-0.9,0.9);  // neutron asymmetry
+  //AsymFitFunc->SetParLimits(2,-0.4,0.4); // background asymmetry
 
   hAsym->Fit(AsymFitFunc,"0","",h_minX,h_maxX);
 
