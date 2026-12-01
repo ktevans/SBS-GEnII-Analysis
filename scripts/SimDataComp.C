@@ -152,10 +152,10 @@ void SimDataComp(int kin)
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN4_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN4a.root";
     title_words = "GEN4a";
-    dx_min_d = -1.5;
-    dx_min_i = -2;
-    dx_max_d = 1.0;
-    dx_max_i = 1;
+    dx_min_d = -3.0;
+    dx_min_i = -3;
+    dx_max_d = 2.0;
+    dx_max_i = 2;
     pol_beam = 0.8293;
     pol_beam_err = 0.0010;
     pol_targ = 0.4908;
@@ -221,8 +221,8 @@ void SimDataComp(int kin)
   //int asymBinning = 50;
 
   //*************GEN4a************
-  int numberBins = 140;//200;
-  int asymBinning = 50;//90;
+  int numberBins = 200;
+  int asymBinning = 90;
 
   TChain* T_data = new TChain("T_data");
   T_data->Add(data_file);
