@@ -444,7 +444,7 @@ void SimDataComp(int kin)
   FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
   FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
   FitFunc->SetParLimits(4,0.001,5.0);   // background scale
-  FitFunc->SetParLimits(5,-0.2,2.0);   // background shift
+  FitFunc->SetParLimits(5,-0.35,2.0);   // background shift
 
   h_data_dx->Fit(FitFunc,"0","",xmin,xmax);
 
