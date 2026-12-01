@@ -696,7 +696,7 @@ void SimDataComp(int kin)
   //AsymFitFunc->SetParLimits(2,-0.1,0.1); // background asymmetry
 
   //Testing Values
-  AsymFitFunc->SetParLimits(0,-1.0,1.0); // proton asymmetry
+  AsymFitFunc->SetParLimits(0,-10.0,10.0); // proton asymmetry
   AsymFitFunc->SetParLimits(1,-0.4,0.4);  // neutron asymmetry
   AsymFitFunc->SetParLimits(2,-0.4,0.4); // background asymmetry
 
