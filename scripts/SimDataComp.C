@@ -152,7 +152,7 @@ void SimDataComp(int kin)
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN4_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN4a.root";
     title_words = "GEN4a";
-    dx_min_d = -2.0;
+    dx_min_d = -1.5;
     dx_min_i = -2;
     dx_max_d = 1.0;
     dx_max_i = 1;
