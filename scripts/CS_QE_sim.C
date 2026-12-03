@@ -59,7 +59,7 @@ void CS_QE_sim(const char *kinematic)
 
   for (int i = 0; i < Ncuts; i++)
   {
-    outFiles[i] = Form("outfiles/parsed_SIM_GEn_%s_dyRange%s_He3_dxdy.root",kinematic,i);
+    outFiles[i] = Form("outfiles/parsed_SIM_GEn_%s_dyRange%d_He3_dxdy.root",kinematic,i);
   }
 
   TString outfile;
