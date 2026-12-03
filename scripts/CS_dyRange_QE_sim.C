@@ -24,7 +24,7 @@
 #include <stack>
 #include <vector>
 
-void CS_QE_sim(const char *kinematic)
+void CS_dyRange_QE_sim(const char *kinematic)
 {
 
   gErrorIgnoreLevel = kError; // Ignores all ROOT warnings
