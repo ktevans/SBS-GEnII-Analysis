@@ -35,7 +35,7 @@ TH1D *h_prob_neutron_dx;
 TH1D *h_prob_bckgrnd_dx;
 TH1D *h_prob_proton_dx_polW;
 TH1D *h_prob_neutron_dx_polW;
-TH1 *h_fit_inel;
+//TH1 *h_fit_inel;
 //TF1 *fitn_low_in;
 //TF1 *fitn_high_in;
 //TF1 *fitp_low_in;
@@ -374,11 +374,11 @@ void SimDataComp(int kin)
 
   }//end loop over events
 
-  TFile *inelFile = TFile::Open(inel_sim_file);
-  TF1 *fit_inel = nullptr;
-  inelFile->GetObject("fit_inel", fit_inel);
+  //TFile *inelFile = TFile::Open(inel_sim_file);
+  //TF1 *fit_inel = nullptr;
+  //inelFile->GetObject("fit_inel", fit_inel);
   //h_fit_inel = dynamic_cast<TH1F*>(fit_inel->GetHistogram());
-  h_fit_inel = fit_inel->GetHistogram();
+  //h_fit_inel = fit_inel->GetHistogram();
 
   //h_fit_inel->Draw();
 
@@ -406,7 +406,7 @@ void SimDataComp(int kin)
   h_sim_proton_dx->Scale(1.0/h_sim_proton_dx->Integral());
   h_sim_neutron_dx->Scale(1.0/h_sim_neutron_dx->Integral());
   h_simIN_dx->Scale(1.0/h_simIN_dx->Integral());
-  h_fit_inel->Scale(1.0/h_fit_inel->Integral());
+  //h_fit_inel->Scale(1.0/h_fit_inel->Integral());
 
   int nbins = h_data_dx->GetNbinsX();
   double xmin = h_data_dx->GetXaxis()->GetBinLowEdge(1);
