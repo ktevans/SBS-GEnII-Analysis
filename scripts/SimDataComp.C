@@ -691,14 +691,14 @@ void SimDataComp(int kin)
   AsymFitFunc->SetParameters(Asymstartpar);
 
   //Final Values - All Kinematics
-  AsymFitFunc->SetParLimits(0,-0.1,2.0); // proton asymmetry
-  AsymFitFunc->SetParLimits(1,0.0,0.4);  // neutron asymmetry
-  AsymFitFunc->SetParLimits(2,-0.1,0.1); // background asymmetry
+  //AsymFitFunc->SetParLimits(0,-0.1,2.0); // proton asymmetry
+  //AsymFitFunc->SetParLimits(1,0.0,0.4);  // neutron asymmetry
+  //AsymFitFunc->SetParLimits(2,-0.1,0.1); // background asymmetry
 
   //Testing Values
-  //AsymFitFunc->SetParLimits(0,-10.0,10.0); // proton asymmetry
-  //AsymFitFunc->SetParLimits(1,-0.9,0.9);  // neutron asymmetry
-  //AsymFitFunc->SetParLimits(2,-0.4,0.4); // background asymmetry
+  AsymFitFunc->SetParLimits(0,-10.0,10.0); // proton asymmetry
+  AsymFitFunc->SetParLimits(1,-0.9,0.9);  // neutron asymmetry
+  AsymFitFunc->SetParLimits(2,-0.4,0.4); // background asymmetry
 
   hAsym->Fit(AsymFitFunc,"0","",h_minX,h_maxX);
 
