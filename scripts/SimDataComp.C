@@ -19,10 +19,16 @@
 // Type ".L scripts/SimDataComp.C"
 //   This will compile the code and show any errors but will not run the code.
 // To run the code, type one of the following commands:
-//  for GEN2:  "SimDataComp(2)"
-//  for GEN3:  "SimDataComp(3)"
-//  for GEN4a: "SimDataComp(4)"
-//  for GEN4b: "SimDataComp(5)"
+//  for GEN2:  "SimDataComp("_",2)"
+//  for GEN3:  "SimDataComp("_",3)"
+//  for GEN4a: "SimDataComp("_",4)"
+//  for GEN4b: "SimDataComp("_",5)"
+
+// To run the code for cut stability studies, type one of the following commands:
+//  for GEN2:  "SimDataComp("_dyRange0_",2)"
+//  for GEN3:  "SimDataComp("_dyRange0_",3)"
+//  for GEN4a: "SimDataComp("_dyRange0_",4)"
+//  for GEN4b: "SimDataComp("_dyRange0_",5)"
 
 //TH1::SetDefaultSumw2();
 
@@ -78,7 +84,7 @@ double fitAsym(double *xA, double *parA)
 
 }//end fitAsym
 
-void SimDataComp(int kin)
+void SimDataComp(const char *cutFlag, int kin)
 {
 
   TString data_file;
@@ -97,9 +103,9 @@ void SimDataComp(int kin)
   if(kin == 2)
   {
 
-    data_file = "outfiles/parsed_GEn_pass3_GEN2_He3_dxdy.root";
-    nucleon_sim_file = "outfiles/parsed_SIM_GEn_GEN2_He3_dxdy.root";
-    inel_sim_file = "outfiles/parsed_SIM_IN_GEn_GEN2_He3_dxdy.root";
+    data_file = Form("outfiles/parsed_GEn_pass3_GEN2%sHe3_dxdy.root",cutFlag);
+    nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN2%sHe3_dxdy.root",cutFlag);
+    inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN2%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass2_GEN2_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN2_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN2.root";
@@ -121,9 +127,9 @@ void SimDataComp(int kin)
   if(kin == 3)
   {
 
-    data_file = "outfiles/parsed_GEn_pass3_GEN3_He3_dxdy.root";
-    nucleon_sim_file = "outfiles/parsed_SIM_GEn_GEN3_He3_dxdy.root";
-    inel_sim_file = "outfiles/parsed_SIM_IN_GEn_GEN3_He3_dxdy.root";
+    data_file = Form("outfiles/parsed_GEn_pass3_GEN3%sHe3_dxdy.root",cutFlag);
+    nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN3%sHe3_dxdy.root",cutFlag);
+    inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN3%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN3_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN2_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN3.root";
@@ -145,9 +151,9 @@ void SimDataComp(int kin)
   if(kin == 4)
   {
 
-    data_file = "outfiles/parsed_GEn_pass3_GEN4a_He3_dxdy.root";
-    nucleon_sim_file = "outfiles/parsed_SIM_GEn_GEN4_He3_dxdy.root";
-    inel_sim_file = "outfiles/parsed_SIM_IN_GEn_GEN4_He3_dxdy.root";
+    data_file = Form("outfiles/parsed_GEn_pass3_GEN4a%sHe3_dxdy.root",cutFlag);
+    nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN4%sHe3_dxdy.root",cutFlag);
+    inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN4_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN4_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN4a.root";
@@ -169,9 +175,9 @@ void SimDataComp(int kin)
   if(kin == 5)
   {
 
-    data_file = "outfiles/parsed_GEn_pass3_GEN4b_He3_dxdy.root";
-    nucleon_sim_file = "outfiles/parsed_SIM_GEn_GEN4_He3_dxdy.root";
-    inel_sim_file = "outfiles/parsed_SIM_IN_GEn_GEN4_He3_dxdy.root";
+    data_file = Form("outfiles/parsed_GEn_pass3_GEN4b%sHe3_dxdy.root",cutFlag);
+    nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN4%sHe3_dxdy.root",cutFlag);
+    inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN4_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN4_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN4b.root";
