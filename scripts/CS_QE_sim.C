@@ -103,6 +103,8 @@ void CS_QE_sim(const char *kinematic)
     delete T_sim;
     delete fout;
 
+    std::cout << "\n Root file created for dy range cut at dy="<< dy_range[j] <<". \n";
+
   }//end loop through cut list
 
 }
