@@ -156,6 +156,16 @@ void MissingMom(const char *kinematic, int kin)
   h_dx_missing_mom_n->GetYaxis()->SetTitle("Missing Momentum [GeV]");
   h_dx_missing_mom_n->SetTitle("dx for Neutrons");
 
+  TH2D* h_dy_missing_mom_p = new TH2D("h_dy_missing_mom_p", ";h_dy_missing_mom_p", 140.0, -2.0, 2.0, 80.0, 0.0, 0.4);
+  h_dy_missing_mom_p->GetXaxis()->SetTitle("dy [m]");
+  h_dy_missing_mom_p->GetYaxis()->SetTitle("Missing Momentum [GeV]");
+  h_dy_missing_mom_p->SetTitle("dx for Protons");
+
+  TH2D* h_dy_missing_mom_n = new TH2D("h_dy_missing_mom_n", ";h_dy_missing_mom_n", 140.0, -2.0, 2.0, 80.0, 0.0, 0.4);
+  h_dy_missing_mom_n->GetXaxis()->SetTitle("dy [m]");
+  h_dy_missing_mom_n->GetYaxis()->SetTitle("Missing Momentum [GeV]");
+  h_dy_missing_mom_n->SetTitle("dx for Neutrons");
+
   TH2D* h_dx_pol_p = new TH2D("h_dx_pol_p", ";h_dx_pol_p", 140.0, dx_min, 3.0, 80.0, -0.5, 1.5);
   h_dx_pol_p->GetXaxis()->SetTitle("dx [m]");
   h_dx_pol_p->GetYaxis()->SetTitle("Nucleon Effective Polarization");
@@ -227,6 +237,7 @@ void MissingMom(const char *kinematic, int kin)
         h_dx_p->Fill(dx-dx_p_shift,weight);
         h_missMom_p->Fill(missing_mom,weight);
         h_dx_missing_mom_p->Fill(dx-dx_p_shift,missing_mom,weight);
+        h_dy_missing_mom_p->Fill(dy,missing_mom,weight);
         if (missing_mom<0.2)
         {
           a =  198.53995712204684 ;
@@ -284,6 +295,7 @@ void MissingMom(const char *kinematic, int kin)
         h_dx_n->Fill(dx-dx_n_shift,weight);
         h_missMom_n->Fill(missing_mom,weight);
         h_dx_missing_mom_n->Fill(dx-dx_n_shift,missing_mom,weight);
+        h_dy_missing_mom_n->Fill(dy,missing_mom,weight);
         if (missing_mom<0.2)
         {
           a =  -206.6702353176982 ;
@@ -364,6 +376,13 @@ void MissingMom(const char *kinematic, int kin)
   c1->cd(2);
   h_dx_pol_p->Draw();
   h_dx_pol_n->Draw("SAMES");
+
+  TCanvas *c1y = new TCanvas("c1y","Missing Momentum and Polarization 2D Plots",100,100,700,700);
+  c1y->Divide(1,2);
+  c1y->cd(1);
+  h_dy_missing_mom_p->Draw();
+  c1y->cd(2);
+  h_dy_missing_mom_n->Draw();
 
   TCanvas *c2 = new TCanvas("c2","Effective Polarization with Prof",100,100,700,700);
   c2->Divide(1,2);
