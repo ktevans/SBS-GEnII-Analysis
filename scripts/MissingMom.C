@@ -159,12 +159,12 @@ void MissingMom(const char *kinematic, int kin)
   TH2D* h_dy_missing_mom_p = new TH2D("h_dy_missing_mom_p", ";h_dy_missing_mom_p", 140.0, -2.0, 2.0, 80.0, 0.0, 0.4);
   h_dy_missing_mom_p->GetXaxis()->SetTitle("dy [m]");
   h_dy_missing_mom_p->GetYaxis()->SetTitle("Missing Momentum [GeV]");
-  h_dy_missing_mom_p->SetTitle("dx for Protons");
+  h_dy_missing_mom_p->SetTitle("dy for Protons");
 
   TH2D* h_dy_missing_mom_n = new TH2D("h_dy_missing_mom_n", ";h_dy_missing_mom_n", 140.0, -2.0, 2.0, 80.0, 0.0, 0.4);
   h_dy_missing_mom_n->GetXaxis()->SetTitle("dy [m]");
   h_dy_missing_mom_n->GetYaxis()->SetTitle("Missing Momentum [GeV]");
-  h_dy_missing_mom_n->SetTitle("dx for Neutrons");
+  h_dy_missing_mom_n->SetTitle("dy for Neutrons");
 
   TH2D* h_dx_pol_p = new TH2D("h_dx_pol_p", ";h_dx_pol_p", 140.0, dx_min, 3.0, 80.0, -0.5, 1.5);
   h_dx_pol_p->GetXaxis()->SetTitle("dx [m]");
