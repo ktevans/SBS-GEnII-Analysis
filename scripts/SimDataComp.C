@@ -107,7 +107,7 @@ void SimDataComp(const char *cutFlag, int kin)
     data_file = Form("outfiles/parsed_GEn_GEN2%sHe3_dxdy.root",cutFlag);
     nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN2%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN2%sHe3_dxdy.root",cutFlag);
-    pol_func_file = "outfiles/parsed_GEn_pass2_GEN2_simulation.root";
+    pol_func_file = "outfiles/parsed_GEn_pass3_GEN2_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN2_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN2.root";
     title_words = "GEN2";
