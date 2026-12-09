@@ -234,7 +234,7 @@ void SimDataComp(const char *cutFlag, int kin)
 
   //*************GEN4b************
   int numberBins = 200;
-  int asymBinning = 50;
+  int asymBinning = 120;
 
   TChain* T_data = new TChain("T_data");
   T_data->Add(data_file);
