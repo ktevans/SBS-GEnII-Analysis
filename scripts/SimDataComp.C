@@ -449,12 +449,22 @@ void SimDataComp(const char *cutFlag, int kin)
   //FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
 
   //----- GEN4a -----
+  //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
+  //FitFunc->SetParameters(startpar);
+  //FitFunc->SetParLimits(0,0.001,5.0);   // proton scale
+  //FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
+  //FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
+  //FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
+  //FitFunc->SetParLimits(4,0.001,5.0);   // background scale
+  //FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
+
+  //----- GEN4b -----
   double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
   FitFunc->SetParameters(startpar);
-  FitFunc->SetParLimits(0,0.001,5.0);   // proton scale
-  FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
-  FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
-  FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
+  FitFunc->SetParLimits(0,0.1,5.0);   // proton scale
+  FitFunc->SetParLimits(1,-0.01,0.01);  // proton shift
+  FitFunc->SetParLimits(2,0.03,5.0);   // neutron scale
+  FitFunc->SetParLimits(3,-0.01,0.01);  // neutron shift
   FitFunc->SetParLimits(4,0.001,5.0);   // background scale
   FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
 
