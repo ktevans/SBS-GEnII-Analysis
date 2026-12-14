@@ -128,8 +128,8 @@ void SimDataComp(const char *cutFlag, int kin)
   if(kin == 3)
   {
 
-    //data_file = Form("outfiles/parsed_GEn_pass3_GEN3%sHe3_dxdy.root",cutFlag);
-    data_file = Form("outfiles/parsed_GEn_GEN3%sHe3_dxdy.root",cutFlag);
+    data_file = Form("outfiles/parsed_GEn_pass3_GEN3%sHe3_dxdy.root",cutFlag);
+    //data_file = Form("outfiles/parsed_GEn_GEN3%sHe3_dxdy.root",cutFlag);
     nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN3%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN3%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN3_simulation.root";
