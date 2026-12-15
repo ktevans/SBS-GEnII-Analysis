@@ -37,7 +37,7 @@
 #include "TCanvas.h"
 #include "TEllipse.h"
 
-#include "../../include/gen-ana.h"
+#include "../include/gen-ana.h"
 
 int QuasiElastic_sim_simc_ana(
     const std::string configfilename,
