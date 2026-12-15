@@ -52,7 +52,7 @@ int QuasiElastic_sim_simc_ana(
   using std::stringstream;
   using std::vector;
 
-  string configdir = "../../config/";
+  string configdir = "../config/";
   gErrorIgnoreLevel = kError; // Ignores ROOT warnings
 
   // Define a clock to get macro processing time
