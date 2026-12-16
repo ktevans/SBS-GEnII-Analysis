@@ -127,7 +127,7 @@ int QuasiElastic_sim_simc_ana(
                  "_elastic_n_simc_summary.csv";
 
   fstream file_csv;
-  file_csv.open(file.Data());
+  file_csv.open(file.Data(), std::ios::in);
 
   if (!file_csv.is_open()) {
     cerr << "!!!!WARNING, ERROR: File " << file << " is not found" << endl;
