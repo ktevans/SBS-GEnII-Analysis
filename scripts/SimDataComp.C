@@ -103,9 +103,10 @@ void SimDataComp(const char *cutFlag, int kin)
   if(kin == 2)
   {
 
-    //data_file = Form("outfiles/parsed_GEn_pass3_GEN2%sHe3_dxdy.root",cutFlag);
-    data_file = Form("outfiles/parsed_GEn_GEN2%sHe3_dxdy.root",cutFlag);
+    data_file = Form("outfiles/parsed_GEn_pass3_GEN2%sHe3_dxdy.root",cutFlag);
+    //data_file = Form("outfiles/parsed_GEn_GEN2%sHe3_dxdy.root",cutFlag);
     nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN2%sHe3_dxdy.root",cutFlag);
+    //nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN2%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN2%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN2_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN2_He3_dxdy.root";
@@ -223,12 +224,12 @@ void SimDataComp(const char *cutFlag, int kin)
   T_out->Branch("helicity",   &helicity_out,   "helicity/I");
 
   //*************GEN2*************
-  //int numberBins = 185;
-  //int asymBinning = 96;
+  int numberBins = 185;
+  int asymBinning = 96;
 
   //*************GEN3*************
-  int numberBins = 210;
-  int asymBinning = 50;
+  //int numberBins = 210;
+  //int asymBinning = 50;
 
   //*************GEN4a************
   //int numberBins = 200;
@@ -431,24 +432,24 @@ void SimDataComp(const char *cutFlag, int kin)
   FitFunc->SetNpx(numberBins);
 
   //----- GEN2 -----
-  //double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
-  //FitFunc->SetParameters(startpar);
-  //FitFunc->SetParLimits(0,0.0,1.0);   // proton scale
-  //FitFunc->SetParLimits(1,-0.4,0.4);  // proton shift
-  //FitFunc->SetParLimits(2,0.0,1.0);   // neutron scale
-  //FitFunc->SetParLimits(3,-0.03,0.03);  // neutron shift
-  //FitFunc->SetParLimits(4,0.03,1.0);  // background scale
-  //FitFunc->SetParLimits(5,-0.06,0.06);  // background shift
+  double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
+  FitFunc->SetParameters(startpar);
+  FitFunc->SetParLimits(0,0.0,1.0);   // proton scale
+  FitFunc->SetParLimits(1,-0.4,0.4);  // proton shift
+  FitFunc->SetParLimits(2,0.0,1.0);   // neutron scale
+  FitFunc->SetParLimits(3,-0.03,0.03);  // neutron shift
+  FitFunc->SetParLimits(4,0.03,1.0);  // background scale
+  FitFunc->SetParLimits(5,-0.06,0.06);  // background shift
 
   //----- GEN3 -----
-  double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
-  FitFunc->SetParameters(startpar);
-  FitFunc->SetParLimits(0,0.1,5.0);   // proton scale
-  FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
-  FitFunc->SetParLimits(2,0.07,5.0);  // neutron scale
-  FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
-  FitFunc->SetParLimits(4,0.05,5.0);  // background scale
-  FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
+  //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
+  //FitFunc->SetParameters(startpar);
+  //FitFunc->SetParLimits(0,0.1,5.0);   // proton scale
+  //FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
+  //FitFunc->SetParLimits(2,0.07,5.0);  // neutron scale
+  //FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
+  //FitFunc->SetParLimits(4,0.05,5.0);  // background scale
+  //FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
 
   //----- GEN4a -----
   //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
@@ -715,14 +716,14 @@ void SimDataComp(const char *cutFlag, int kin)
   AsymFitFunc->SetParameters(Asymstartpar);
 
   //Final Values - All Kinematics
-  //AsymFitFunc->SetParLimits(0,-0.1,2.0); // proton asymmetry
-  //AsymFitFunc->SetParLimits(1,0.0,0.4);  // neutron asymmetry
-  //AsymFitFunc->SetParLimits(2,-0.1,0.1); // background asymmetry
+  AsymFitFunc->SetParLimits(0,-0.1,2.0); // proton asymmetry
+  AsymFitFunc->SetParLimits(1,0.0,0.4);  // neutron asymmetry
+  AsymFitFunc->SetParLimits(2,-0.1,0.1); // background asymmetry
 
   //Testing Values
-  AsymFitFunc->SetParLimits(0,-10.0,10.0); // proton asymmetry
-  AsymFitFunc->SetParLimits(1,-2.0,2.0);  // neutron asymmetry
-  AsymFitFunc->SetParLimits(2,-0.4,0.4); // background asymmetry
+  //AsymFitFunc->SetParLimits(0,-10.0,10.0); // proton asymmetry
+  //AsymFitFunc->SetParLimits(1,-2.0,2.0);  // neutron asymmetry
+  //AsymFitFunc->SetParLimits(2,-0.4,0.4); // background asymmetry
 
   hAsym->Fit(AsymFitFunc,"0","",h_minX,h_maxX);
 
