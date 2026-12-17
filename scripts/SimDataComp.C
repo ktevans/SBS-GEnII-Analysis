@@ -482,7 +482,8 @@ void SimDataComp(const char *cutFlag, int kin)
   std::cout << "Neutron Shift: " << FitFunc->GetParameter(2)*FitFunc->GetParameter(3) << std::endl;
   std::cout << "Background Shift: " << FitFunc->GetParameter(4)*FitFunc->GetParameter(5) << std::endl;
 
-  //std::cout << "Fit Chi2: " << FitFunc->Chi2() << std::endl;
+  double chi2_ndf = (FitFunc->Ndf() > 0) ? FitFunc->Chi2() / FitFunc->Ndf() : 0.0;
+  std::cout << "Fit Chi2: " << chi2_ndf << std::endl;
 
   TH1D* shifted_h_sim_proton_dx = (TH1D*)h_sim_proton_dx->Clone("shifted_h_sim_proton_dx");
   shifted_h_sim_proton_dx->Reset("ICESM");
