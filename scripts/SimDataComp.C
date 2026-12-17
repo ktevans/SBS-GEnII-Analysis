@@ -134,6 +134,7 @@ void SimDataComp(const char *cutFlag, int kin)
     data_file = Form("outfiles/parsed_GEn_pass3_GEN3%sHe3_dxdy.root",cutFlag);
     //data_file = Form("outfiles/parsed_GEn_GEN3%sHe3_dxdy.root",cutFlag);
     nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN3%sHe3_dxdy.root",cutFlag);
+    //nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN3%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN3%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN3_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN2_He3_dxdy.root";
@@ -159,6 +160,7 @@ void SimDataComp(const char *cutFlag, int kin)
     data_file = Form("outfiles/parsed_GEn_pass3_GEN4a%sHe3_dxdy.root",cutFlag);
     //data_file = Form("outfiles/parsed_GEn_GEN4a%sHe3_dxdy.root",cutFlag);
     nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN4%sHe3_dxdy.root",cutFlag);
+    //nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN4_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN4_He3_dxdy.root";
@@ -184,6 +186,7 @@ void SimDataComp(const char *cutFlag, int kin)
     data_file = Form("outfiles/parsed_GEn_pass3_GEN4b%sHe3_dxdy.root",cutFlag);
     //data_file = Form("outfiles/parsed_GEn_GEN4b%sHe3_dxdy.root",cutFlag);
     nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN4%sHe3_dxdy.root",cutFlag);
+    //nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN4_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN4_He3_dxdy.root";
@@ -226,12 +229,12 @@ void SimDataComp(const char *cutFlag, int kin)
   T_out->Branch("helicity",   &helicity_out,   "helicity/I");
 
   //*************GEN2*************
-  int numberBins = 185;
-  int asymBinning = 96;
+  //int numberBins = 185;
+  //int asymBinning = 96;
 
   //*************GEN3*************
-  //int numberBins = 210;
-  //int asymBinning = 50;
+  int numberBins = 210;
+  int asymBinning = 50;
 
   //*************GEN4a************
   //int numberBins = 200;
@@ -444,14 +447,14 @@ void SimDataComp(const char *cutFlag, int kin)
   FitFunc->SetParLimits(5,-0.06,0.06);  // background shift
 
   //----- GEN3 -----
-  //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
-  //FitFunc->SetParameters(startpar);
-  //FitFunc->SetParLimits(0,0.1,5.0);   // proton scale
-  //FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
-  //FitFunc->SetParLimits(2,0.07,5.0);  // neutron scale
-  //FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
-  //FitFunc->SetParLimits(4,0.05,5.0);  // background scale
-  //FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
+  double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
+  FitFunc->SetParameters(startpar);
+  FitFunc->SetParLimits(0,0.1,5.0);   // proton scale
+  FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
+  FitFunc->SetParLimits(2,0.07,5.0);  // neutron scale
+  FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
+  FitFunc->SetParLimits(4,0.05,5.0);  // background scale
+  FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
 
   //----- GEN4a -----
   //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
@@ -478,6 +481,8 @@ void SimDataComp(const char *cutFlag, int kin)
   std::cout << "Proton Shift: " << FitFunc->GetParameter(0)*FitFunc->GetParameter(1) << std::endl;
   std::cout << "Neutron Shift: " << FitFunc->GetParameter(2)*FitFunc->GetParameter(3) << std::endl;
   std::cout << "Background Shift: " << FitFunc->GetParameter(4)*FitFunc->GetParameter(5) << std::endl;
+
+  std::cout << "Fit Chi2: " << FitFunc->Chi2() << std::endl;
 
   TH1D* shifted_h_sim_proton_dx = (TH1D*)h_sim_proton_dx->Clone("shifted_h_sim_proton_dx");
   shifted_h_sim_proton_dx->Reset("ICESM");
@@ -745,6 +750,7 @@ void SimDataComp(const char *cutFlag, int kin)
 
   TCanvas *c1 = new TCanvas("c1", "dx", 100,100,1600,800);
   gStyle->SetOptStat(0);
+  gStyle->SetOptFit(1111);
 
   TPad *pad1 = new TPad("pad1","Pad with the plot",0.0,0.3,1.0,1.0);
   TPad *pad2 = new TPad("pad2","Pad with resid",0.0,0.0,1.0,0.3);
