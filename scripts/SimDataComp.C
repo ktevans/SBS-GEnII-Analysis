@@ -105,8 +105,8 @@ void SimDataComp(const char *cutFlag, int kin)
 
     data_file = Form("outfiles/parsed_GEn_pass3_GEN2%sHe3_dxdy.root",cutFlag);
     //data_file = Form("outfiles/parsed_GEn_GEN2%sHe3_dxdy.root",cutFlag);
-    nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN2%sHe3_dxdy.root",cutFlag);
-    //nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN2%sHe3_dxdy.root",cutFlag);
+    //nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN2%sHe3_dxdy.root",cutFlag);
+    nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN2%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN2%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN2_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN2_He3_dxdy.root";
@@ -159,17 +159,17 @@ void SimDataComp(const char *cutFlag, int kin)
 
     data_file = Form("outfiles/parsed_GEn_pass3_GEN4a%sHe3_dxdy.root",cutFlag);
     //data_file = Form("outfiles/parsed_GEn_GEN4a%sHe3_dxdy.root",cutFlag);
-    nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN4%sHe3_dxdy.root",cutFlag);
-    //nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN4%sHe3_dxdy.root",cutFlag);
+    //nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN4%sHe3_dxdy.root",cutFlag);
+    nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN4_simulation.root";
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN4_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN4a.root";
     title_words = "GEN4a";
-    dx_min_d = -3.0;
-    dx_min_i = -3;
-    dx_max_d = 2.0;
-    dx_max_i = 2;
+    dx_min_d = -4.0;
+    dx_min_i = -4;
+    dx_max_d = 3.0;
+    dx_max_i = 3;
     pol_beam = 0.8293;
     pol_beam_err = 0.0010;
     pol_targ = 0.4908;
@@ -229,16 +229,16 @@ void SimDataComp(const char *cutFlag, int kin)
   T_out->Branch("helicity",   &helicity_out,   "helicity/I");
 
   //*************GEN2*************
-  int numberBins = 185;
-  int asymBinning = 96;
+  //int numberBins = 185;
+  //int asymBinning = 96;
 
   //*************GEN3*************
   //int numberBins = 210;
   //int asymBinning = 50;
 
   //*************GEN4a************
-  //int numberBins = 200;
-  //int asymBinning = 90;
+  int numberBins = 200;
+  int asymBinning = 90;
 
   //*************GEN4b************
   //int numberBins = 200;
@@ -437,14 +437,14 @@ void SimDataComp(const char *cutFlag, int kin)
   FitFunc->SetNpx(numberBins);
 
   //----- GEN2 -----
-  double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
-  FitFunc->SetParameters(startpar);
-  FitFunc->SetParLimits(0,0.0,1.0);   // proton scale
-  FitFunc->SetParLimits(1,-0.4,0.4);  // proton shift
-  FitFunc->SetParLimits(2,0.0,1.0);   // neutron scale
-  FitFunc->SetParLimits(3,-0.03,0.03);  // neutron shift
-  FitFunc->SetParLimits(4,0.03,1.0);  // background scale
-  FitFunc->SetParLimits(5,-0.06,0.06);  // background shift
+  //double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
+  //FitFunc->SetParameters(startpar);
+  //FitFunc->SetParLimits(0,0.0,1.0);   // proton scale
+  //FitFunc->SetParLimits(1,-0.4,0.4);  // proton shift
+  //FitFunc->SetParLimits(2,0.0,1.0);   // neutron scale
+  //FitFunc->SetParLimits(3,-0.03,0.03);  // neutron shift
+  //FitFunc->SetParLimits(4,0.03,1.0);  // background scale
+  //FitFunc->SetParLimits(5,-0.06,0.06);  // background shift
 
   //----- GEN3 -----
   //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
@@ -453,18 +453,18 @@ void SimDataComp(const char *cutFlag, int kin)
   //FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
   //FitFunc->SetParLimits(2,0.07,5.0);  // neutron scale
   //FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
-  //FitFunc->SetParLimits(4,0.2,5.0);         //(4,0.05,5.0);  // background scale
+  //FitFunc->SetParLimits(4,0.2,5.0);   // background scale
   //FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
 
   //----- GEN4a -----
-  //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
-  //FitFunc->SetParameters(startpar);
-  //FitFunc->SetParLimits(0,0.001,5.0);   // proton scale
-  //FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
-  //FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
-  //FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
-  //FitFunc->SetParLimits(4,0.001,5.0);   // background scale
-  //FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
+  double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
+  FitFunc->SetParameters(startpar);
+  FitFunc->SetParLimits(0,0.001,5.0);   // proton scale
+  FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
+  FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
+  FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
+  FitFunc->SetParLimits(4,0.001,5.0);   // background scale
+  FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
 
   //----- GEN4b -----
   //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
@@ -773,7 +773,7 @@ void SimDataComp(const char *cutFlag, int kin)
   shifted_h_sim_neutron_dx->SetFillStyle(3345);
   shifted_h_sim_neutron_dx->SetFillColorAlpha(kRed, 0.35);
   shifted_h_simIN_dx->SetFillStyle(3209);
-  shifted_h_simIN_dx->SetFillColorAlpha(kBlue, 0.35);
+  shifted_h_simIN_dx->SetFillColorAlpha(kBlue, 0.15);
 
   h_total_dx->SetLineWidth(3);
   h_total_dx->SetLineColor(1); // 1 = black
@@ -784,9 +784,9 @@ void SimDataComp(const char *cutFlag, int kin)
   pad1->cd();
   pad1->SetTitle(title_words);
   h_total_dx->Draw("HIST");
+  shifted_h_simIN_dx->Draw("HIST SAMES");
   shifted_h_sim_proton_dx->Draw("HIST SAMES");
   shifted_h_sim_neutron_dx->Draw("HIST SAMES");
-  shifted_h_simIN_dx->Draw("HIST SAMES");
   h_data_dx->Draw("E SAMES");
   h_data_dx->GetXaxis()->SetTitle("dx [m]");
 
