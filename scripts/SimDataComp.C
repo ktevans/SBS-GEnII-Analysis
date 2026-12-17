@@ -112,10 +112,10 @@ void SimDataComp(const char *cutFlag, int kin)
     //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN2_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN2.root";
     title_words = "GEN2";
-    //dx_min_d = -3.0;
-    //dx_min_i = -3;
-    dx_min_d = -5.0;
-    dx_min_i = -5;
+    dx_min_d = -3.0;
+    dx_min_i = -3;
+    //dx_min_d = -5.0;
+    //dx_min_i = -5;
     dx_max_d = 2.0;
     dx_max_i = 2;
     pol_beam = 0.8409;
