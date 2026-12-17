@@ -437,14 +437,14 @@ void SimDataComp(const char *cutFlag, int kin)
   FitFunc->SetNpx(numberBins);
 
   //----- GEN2 -----
-  double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
-  FitFunc->SetParameters(startpar);
-  FitFunc->SetParLimits(0,0.0,1.0);   // proton scale
-  FitFunc->SetParLimits(1,-0.4,0.4);  // proton shift
-  FitFunc->SetParLimits(2,0.0,1.0);   // neutron scale
-  FitFunc->SetParLimits(3,-0.03,0.03);  // neutron shift
-  FitFunc->SetParLimits(4,0.03,1.0);  // background scale
-  FitFunc->SetParLimits(5,-0.06,0.06);  // background shift
+  //double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
+  //FitFunc->SetParameters(startpar);
+  //FitFunc->SetParLimits(0,0.0,1.0);   // proton scale
+  //FitFunc->SetParLimits(1,-0.4,0.4);  // proton shift
+  //FitFunc->SetParLimits(2,0.0,1.0);   // neutron scale
+  //FitFunc->SetParLimits(3,-0.03,0.03);  // neutron shift
+  //FitFunc->SetParLimits(4,0.03,1.0);  // background scale
+  //FitFunc->SetParLimits(5,-0.06,0.06);  // background shift
 
   //----- GEN3 -----
   double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
@@ -482,7 +482,7 @@ void SimDataComp(const char *cutFlag, int kin)
   std::cout << "Neutron Shift: " << FitFunc->GetParameter(2)*FitFunc->GetParameter(3) << std::endl;
   std::cout << "Background Shift: " << FitFunc->GetParameter(4)*FitFunc->GetParameter(5) << std::endl;
 
-  std::cout << "Fit Chi2: " << FitFunc->Chi2() << std::endl;
+  //std::cout << "Fit Chi2: " << FitFunc->Chi2() << std::endl;
 
   TH1D* shifted_h_sim_proton_dx = (TH1D*)h_sim_proton_dx->Clone("shifted_h_sim_proton_dx");
   shifted_h_sim_proton_dx->Reset("ICESM");
