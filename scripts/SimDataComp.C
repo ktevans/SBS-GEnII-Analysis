@@ -116,7 +116,7 @@ void SimDataComp(const char *cutFlag, int kin)
     dx_min_i = -3;
     //dx_min_d = -5.0;
     //dx_min_i = -5;
-    dx_max_d = 2.0;
+    dx_max_d = 1.5;
     dx_max_i = 2;
     pol_beam = 0.8409;
     pol_beam_err = 0.0018;
