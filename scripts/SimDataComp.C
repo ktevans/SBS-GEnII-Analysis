@@ -476,13 +476,13 @@ void SimDataComp(const char *cutFlag, int kin)
   //FitFunc->SetParLimits(4,0.001,5.0);   // background scale
   //FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
 
-  h_data_dx->Fit(FitFunc,"0","",xmin,xmax);
+  h_data_dx->Fit(FitFunc,"S0","",xmin,xmax);
 
   std::cout << "Proton Shift: " << FitFunc->GetParameter(0)*FitFunc->GetParameter(1) << std::endl;
   std::cout << "Neutron Shift: " << FitFunc->GetParameter(2)*FitFunc->GetParameter(3) << std::endl;
   std::cout << "Background Shift: " << FitFunc->GetParameter(4)*FitFunc->GetParameter(5) << std::endl;
 
-  //std::cout << "Fit Chi2: " << FitFunc->Chi2() << std::endl;
+  std::cout << "Fit Chi2: " << FitFunc->Chi2() << std::endl;
 
   TH1D* shifted_h_sim_proton_dx = (TH1D*)h_sim_proton_dx->Clone("shifted_h_sim_proton_dx");
   shifted_h_sim_proton_dx->Reset("ICESM");
