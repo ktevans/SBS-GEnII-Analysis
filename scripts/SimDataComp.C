@@ -229,12 +229,12 @@ void SimDataComp(const char *cutFlag, int kin)
   T_out->Branch("helicity",   &helicity_out,   "helicity/I");
 
   //*************GEN2*************
-  //int numberBins = 185;
-  //int asymBinning = 96;
+  int numberBins = 185;
+  int asymBinning = 96;
 
   //*************GEN3*************
-  int numberBins = 210;
-  int asymBinning = 50;
+  //int numberBins = 210;
+  //int asymBinning = 50;
 
   //*************GEN4a************
   //int numberBins = 200;
@@ -437,24 +437,24 @@ void SimDataComp(const char *cutFlag, int kin)
   FitFunc->SetNpx(numberBins);
 
   //----- GEN2 -----
-  //double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
-  //FitFunc->SetParameters(startpar);
-  //FitFunc->SetParLimits(0,0.0,1.0);   // proton scale
-  //FitFunc->SetParLimits(1,-0.4,0.4);  // proton shift
-  //FitFunc->SetParLimits(2,0.0,1.0);   // neutron scale
-  //FitFunc->SetParLimits(3,-0.03,0.03);  // neutron shift
-  //FitFunc->SetParLimits(4,0.03,1.0);  // background scale
-  //FitFunc->SetParLimits(5,-0.06,0.06);  // background shift
+  double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
+  FitFunc->SetParameters(startpar);
+  FitFunc->SetParLimits(0,0.0,1.0);   // proton scale
+  FitFunc->SetParLimits(1,-0.4,0.4);  // proton shift
+  FitFunc->SetParLimits(2,0.0,1.0);   // neutron scale
+  FitFunc->SetParLimits(3,-0.03,0.03);  // neutron shift
+  FitFunc->SetParLimits(4,0.03,1.0);  // background scale
+  FitFunc->SetParLimits(5,-0.06,0.06);  // background shift
 
   //----- GEN3 -----
-  double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
-  FitFunc->SetParameters(startpar);
-  FitFunc->SetParLimits(0,0.1,5.0);   // proton scale
-  FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
-  FitFunc->SetParLimits(2,0.07,5.0);  // neutron scale
-  FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
-  FitFunc->SetParLimits(4,0.2,5.0);         //(4,0.05,5.0);  // background scale
-  FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
+  //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
+  //FitFunc->SetParameters(startpar);
+  //FitFunc->SetParLimits(0,0.1,5.0);   // proton scale
+  //FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
+  //FitFunc->SetParLimits(2,0.07,5.0);  // neutron scale
+  //FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
+  //FitFunc->SetParLimits(4,0.2,5.0);         //(4,0.05,5.0);  // background scale
+  //FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
 
   //----- GEN4a -----
   //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
