@@ -190,7 +190,7 @@ void CS_HCalMin_QE_comp(const char *kinematic, int kin)
     {
       T->GetEntry(iev);
 
-      if(sbs_hcal_e>hcal_e_min && he3pol>=he3pol_min && abs(helicity)==1 && dy_hcal>dy_hcal_min && dy_hcal<dy_hcal_max && bb_gr_clus_track==0 && e_kine_W2>W2_min && e_kine_W2<W2_max && bb_gr_clus_size>=3.0 && (bb_tr_r_x-0.9*bb_tr_r_th)>optics_valid_min && (bb_tr_r_x-0.9*bb_tr_r_th)<optics_valid_max && abs(adc_coin-coin_mean)<(3*coin_sigma) && bb_ps_e>0.2 && abs(((bb_ps_e+bb_sh_e)/bb_tr_p)-1.0)<EovP_bound && sbs_hcal_e>hcal_min)
+      if(sbs_hcal_e>hcal_range[j] && he3pol>=he3pol_min && abs(helicity)==1 && dy_hcal>dy_hcal_min && dy_hcal<dy_hcal_max && bb_gr_clus_track==0 && e_kine_W2>W2_min && e_kine_W2<W2_max && bb_gr_clus_size>=3.0 && (bb_tr_r_x-0.9*bb_tr_r_th)>optics_valid_min && (bb_tr_r_x-0.9*bb_tr_r_th)<optics_valid_max && abs(adc_coin-coin_mean)<(3*coin_sigma) && bb_ps_e>0.2 && abs(((bb_ps_e+bb_sh_e)/bb_tr_p)-1.0)<EovP_bound)
       {
 
           dx_out = dx_hcal;
