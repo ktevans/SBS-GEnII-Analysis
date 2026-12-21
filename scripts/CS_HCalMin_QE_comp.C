@@ -208,7 +208,7 @@ void CS_HCalMin_QE_comp(const char *kinematic, int kin)
     delete T_data;
     delete fout;
 
-    std::cout << "\n Root file created for HCal energy minimum cut at e = "<< dy_range[j] <<" GeV. \n";
+    std::cout << "\n Root file created for HCal energy minimum cut at e = "<< hcal_range[j] <<" GeV. \n";
 
   }//end loop through cut list
 
