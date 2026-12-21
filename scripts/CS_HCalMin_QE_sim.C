@@ -175,9 +175,10 @@ void CS_HCalMin_QE_sim(const char *kinematic, int kin)
     outfile = outFiles[j];
     TFile *fout = new TFile(outfile,"RECREATE");
     TTree *T_sim = new TTree("T_sim", "Analysis Data Tree");
-    T_data->Branch("dx", &dx_out, "dx/D");
-    T_data->Branch("dy", &dy_out, "dy/D");
-    T_data->Branch("W2", &W2_out, "W2/D");
+    T_sim->Branch("dx", &dx_out, "dx/D");
+    T_sim->Branch("dy", &dy_out, "dy/D");
+    T_sim->Branch("fnucl", &fnucl_out, "fnucl/D");
+    T_sim->Branch("weight", &weight_out, "weight/D");
 
     //Loop over all events to fill the histogram
     for (size_t iev = 0; iev < T->GetEntries(); iev++)
