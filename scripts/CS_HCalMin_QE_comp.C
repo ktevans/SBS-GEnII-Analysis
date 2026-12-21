@@ -37,6 +37,7 @@ void CS_HCalMin_QE_comp(const char *kinematic, int kin)
   double dx_out, dy_out, W2_out;
   int helicity_out;
   TString outFiles[Ncuts];
+  TString outfile;
 
   for (int i = 0; i < Ncuts; i++)
   {
