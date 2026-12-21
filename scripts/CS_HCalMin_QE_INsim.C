@@ -33,9 +33,10 @@ void CS_HCalMin_QE_INsim(const char *kinematic, int kin)
   std::vector<double> hcal_range = {0.1,0.12,0.14,0.16,0.18,0.2,0.22,0.24,0.26,0.28,0.3,0.32,0.34,0.36};
   int Ncuts = hcal_range.size() -1;
 
-  double dx_out, dy_out, W2_out;
+  double dx_out, dy_out, fnucl_out, weight_out;
   int helicity_out;
   TString outFiles[Ncuts];
+  TString outfile;
 
   for (int i = 0; i < Ncuts; i++)
   {
