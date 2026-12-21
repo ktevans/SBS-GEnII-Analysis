@@ -174,7 +174,7 @@ void CS_HCalMin_QE_INsim(const char *kinematic, int kin)
   {
     outfile = outFiles[j];
     TFile *fout = new TFile(outfile,"RECREATE");
-    TTree *T_data = new TTree("T_data", "Analysis Data Tree");
+    TTree *T_sim = new TTree("T_sim", "Analysis Data Tree");
     T_data->Branch("dx", &dx_out, "dx/D");
     T_data->Branch("dy", &dy_out, "dy/D");
     T_data->Branch("W2", &W2_out, "W2/D");
