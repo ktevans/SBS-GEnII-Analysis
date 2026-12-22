@@ -23,7 +23,7 @@
 #include <math.h>
 #include <stack>
 
-void CS_dyMax_QE_comp(const char *kinematic, int kin)
+void CS_HCalMin_QE_comp(const char *kinematic, int kin)
 {
 
   gErrorIgnoreLevel = kError; // Ignores all ROOT warnings
