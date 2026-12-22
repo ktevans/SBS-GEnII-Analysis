@@ -198,10 +198,10 @@ void SimDataComp(const char *cutFlag, int kin)
     nwin_max = 0.4;
     numberBins = 200;
     asymBinning = 90;
-    sp_min = 0.001;
+    sp_min = 0.5;
     sp_max = 10.0;
-    shp_min = -1.0;
-    shp_max = 1.0;
+    shp_min = -0.1;
+    shp_max = 0.1;
     sn_min = 0.001;
     sn_max = 5.0;
     shn_min = -0.1;
@@ -487,14 +487,14 @@ void SimDataComp(const char *cutFlag, int kin)
   //FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
 
   //----- GEN4a -----
-  double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
-  FitFunc->SetParameters(startpar);
-  FitFunc->SetParLimits(0,0.7,5.0);   // proton scale
-  FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
-  FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
-  FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
-  FitFunc->SetParLimits(4,0.001,5.0);   // background scale
-  FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
+  //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
+  //FitFunc->SetParameters(startpar);
+  //FitFunc->SetParLimits(0,0.7,5.0);   // proton scale
+  //FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
+  //FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
+  //FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
+  //FitFunc->SetParLimits(4,0.001,5.0);   // background scale
+  //FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
 
   //----- GEN4b -----
   //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
@@ -506,14 +506,14 @@ void SimDataComp(const char *cutFlag, int kin)
   //FitFunc->SetParLimits(4,0.001,5.0);   // background scale
   //FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
 
-  //double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
-  //FitFunc->SetParameters(startpar);
-  //FitFunc->SetParLimits(0,sp_min,sp_max);    // proton scale
-  //FitFunc->SetParLimits(1,shp_min,shp_max);  // proton shift
-  //FitFunc->SetParLimits(2,sn_min,sn_max);    // neutron scale
-  //FitFunc->SetParLimits(3,shn_min,shn_max);  // neutron shift
-  //FitFunc->SetParLimits(4,sb_min,sb_max);    // background scale
-  //FitFunc->SetParLimits(5,shb_min,shb_max);  // background shift
+  double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
+  FitFunc->SetParameters(startpar);
+  FitFunc->SetParLimits(0,sp_min,sp_max);    // proton scale
+  FitFunc->SetParLimits(1,shp_min,shp_max);  // proton shift
+  FitFunc->SetParLimits(2,sn_min,sn_max);    // neutron scale
+  FitFunc->SetParLimits(3,shn_min,shn_max);  // neutron shift
+  FitFunc->SetParLimits(4,sb_min,sb_max);    // background scale
+  FitFunc->SetParLimits(5,shb_min,shb_max);  // background shift
 
   h_data_dx->Fit(FitFunc,"S0","",xmin,xmax);
 
