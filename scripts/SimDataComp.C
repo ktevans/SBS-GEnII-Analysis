@@ -202,7 +202,7 @@ void SimDataComp(const char *cutFlag, int kin)
     sp_max = 10.0;
     shp_min = -0.1;
     shp_max = 0.1;
-    sn_min = 0.001;
+    sn_min = 0.07;
     sn_max = 5.0;
     shn_min = -0.1;
     shn_max = 0.1;
