@@ -65,7 +65,7 @@ void CS_HCalMin_QE_comp(const char *kinematic, int kin)
 
   for (int i = 0; i < Ncuts; i++)
   {
-    outFiles[i] = Form("outfiles/parsed_GEn_%s_dyMax%d_He3_dxdy.root",kinematic,i);
+    outFiles[i] = Form("outfiles/parsed_GEn_%s_HCalMin%d_He3_dxdy.root",kinematic,i);
   }
 
   TString outfile;
