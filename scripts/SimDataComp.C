@@ -41,11 +41,6 @@ TH1D *h_prob_neutron_dx;
 TH1D *h_prob_bckgrnd_dx;
 TH1D *h_prob_proton_dx_polW;
 TH1D *h_prob_neutron_dx_polW;
-//TH1 *h_fit_inel;
-//TF1 *fitn_low_in;
-//TF1 *fitn_high_in;
-//TF1 *fitp_low_in;
-//TF1 *fitp_high_in;
 
 double fitsim( double *x, double *par)
 {
@@ -91,29 +86,28 @@ void SimDataComp(const char *cutFlag, int kin)
   TString nucleon_sim_file;
   TString inel_sim_file;
   TString pol_func_file;
-  //TString N2_dilution_file;
   TString title_words;
   TString output_file;
 
   int npar = 6;
   double dx_min_d, dx_max_d, nwin_min, nwin_max;
-  int dx_min_i, dx_max_i;
+  int dx_min_i, dx_max_i, numberBins, asymBinning;
   double pol_beam, pol_beam_err, pol_targ, pol_targ_err;
+  double sp_min, sp_max, shp_min, shp_max;
+  double sn_min, sn_max, shn_min, shn_max;
+  double sb_min, sb_max, shb_min, shb_max;
 
   if(kin == 2)
   {
 
     data_file = Form("outfiles/parsed_GEn_pass3_GEN2%sHe3_dxdy.root",cutFlag);
     //data_file = Form("outfiles/parsed_GEn_GEN2%sHe3_dxdy.root",cutFlag);
-    //nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN2%sHe3_dxdy.root",cutFlag);
-    nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN2%sHe3_dxdy.root",cutFlag);
+    nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN2%sHe3_dxdy.root",cutFlag);
+    //nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN2%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN2%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN2_simulation.root";
-    //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN2_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN2.root";
     title_words = "GEN2";
-    //dx_min_d = -3.0;
-    //dx_min_i = -3;
     dx_min_d = -4.0;
     dx_min_i = -4;
     dx_max_d = 1.5;
@@ -124,6 +118,20 @@ void SimDataComp(const char *cutFlag, int kin)
     pol_targ_err = 0.0179;
     nwin_min = -1.0;
     nwin_max = 1.0;
+    numberBins = 185;
+    asymBinning = 96;
+    sp_min = 0.0;
+    sp_max = 1.0;
+    shp_min = -0.4;
+    shp_max = 0.4;
+    sn_min = 0.0;
+    sn_max = 1.0;
+    shn_min = -0.03;
+    shn_max = 0.03;
+    sb_min = 0.03;
+    sb_max = 1.0;
+    shb_min = -0.06;
+    shb_max = 0.06;
     cout<<"\nHi! You are analyzing GEN2!\n";
 
   }
@@ -133,11 +141,10 @@ void SimDataComp(const char *cutFlag, int kin)
 
     data_file = Form("outfiles/parsed_GEn_pass3_GEN3%sHe3_dxdy.root",cutFlag);
     //data_file = Form("outfiles/parsed_GEn_GEN3%sHe3_dxdy.root",cutFlag);
-    //nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN3%sHe3_dxdy.root",cutFlag);
-    nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN3%sHe3_dxdy.root",cutFlag);
+    nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN3%sHe3_dxdy.root",cutFlag);
+    //nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN3%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN3%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN3_simulation.root";
-    //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN2_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN3.root";
     title_words = "GEN3";
     dx_min_d = -3.0;
@@ -150,6 +157,20 @@ void SimDataComp(const char *cutFlag, int kin)
     pol_targ_err = 0.011;
     nwin_min = -0.5;
     nwin_max = 0.5;
+    numberBins = 210;
+    asymBinning = 50;
+    sp_min = 0.1;
+    sp_max = 5.0;
+    shp_min = -1.0;
+    shp_max = 1.0;
+    sn_min = 0.07;
+    sn_max = 5.0;
+    shn_min = -0.1;
+    shn_max = 0.1;
+    sb_min = 0.2;
+    sb_max = 5.0;
+    shb_min = -0.3;
+    shb_max = 2.0;
     cout<<"\nHi! You are analyzing GEN3!\n";
 
   }
@@ -157,13 +178,12 @@ void SimDataComp(const char *cutFlag, int kin)
   if(kin == 4)
   {
 
-    data_file = Form("outfiles/parsed_GEn_pass3_GEN4a%sHe3_dxdy.root",cutFlag);
-    //data_file = Form("outfiles/parsed_GEn_GEN4a%sHe3_dxdy.root",cutFlag);
-    //nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN4%sHe3_dxdy.root",cutFlag);
-    nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN4%sHe3_dxdy.root",cutFlag);
+    //data_file = Form("outfiles/parsed_GEn_pass3_GEN4a%sHe3_dxdy.root",cutFlag);
+    data_file = Form("outfiles/parsed_GEn_GEN4a%sHe3_dxdy.root",cutFlag);
+    nucleon_sim_file = Form("outfiles/parsed_SIM_GEn_GEN4%sHe3_dxdy.root",cutFlag);
+    //nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN4_simulation.root";
-    //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN4_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN4a.root";
     title_words = "GEN4a";
     dx_min_d = -4.0;
@@ -176,6 +196,20 @@ void SimDataComp(const char *cutFlag, int kin)
     pol_targ_err = 0.0202;
     nwin_min = -0.4;
     nwin_max = 0.4;
+    numberBins = 200;
+    asymBinning = 90;
+    sp_min = 0.001;
+    sp_max = 5.0;
+    shp_min = -1.0;
+    shp_max = 1.0;
+    sn_min = 0.001;
+    sn_max = 5.0;
+    shn_min = -0.1;
+    shn_max = 0.1;
+    sb_min = 0.003;
+    sb_max = 5.0;
+    shb_min = -0.5;
+    shb_max = 0.5;
     cout<<"\nHi! You are analyzing GEN4a!\n";
 
   }
@@ -189,7 +223,6 @@ void SimDataComp(const char *cutFlag, int kin)
     //nucleon_sim_file = Form("outfiles/parsed_SIMc_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     inel_sim_file = Form("outfiles/parsed_SIM_IN_GEn_GEN4%sHe3_dxdy.root",cutFlag);
     pol_func_file = "outfiles/parsed_GEn_pass3_GEN4_simulation.root";
-    //N2_dilution_file = "outfiles/N2_Corr_SIM_GEn_GEN4_He3_dxdy.root";
     output_file = "outfiles/AnalysisResults_GEN4b.root";
     title_words = "GEN4b";
     dx_min_d = -3.0;
@@ -202,6 +235,20 @@ void SimDataComp(const char *cutFlag, int kin)
     pol_targ_err = 0.0202;
     nwin_min = -0.4;
     nwin_max = 0.4;
+    numberBins = 200;
+    asymBinning = 90;
+    sp_min = 0.01;
+    sp_max = 5.0;
+    shp_min = -0.01;
+    shp_max = 1.0;
+    sn_min = 0.03;
+    sn_max = 5.0;
+    shn_min = -0.01;
+    shn_max = 0.01;
+    sb_min = 0.001;
+    sb_max = 5.0;
+    shb_min = -0.5;
+    shb_max = 0.5;
     cout<<"\nHi! You are analyzing GEN4b!\n";
 
   }
@@ -237,8 +284,8 @@ void SimDataComp(const char *cutFlag, int kin)
   //int asymBinning = 50;
 
   //*************GEN4a************
-  int numberBins = 200;
-  int asymBinning = 90;
+  //int numberBins = 200;
+  //int asymBinning = 90;
 
   //*************GEN4b************
   //int numberBins = 200;
@@ -394,39 +441,22 @@ void SimDataComp(const char *cutFlag, int kin)
 
   }//end loop over events
 
-  //TFile *inelFile = TFile::Open(inel_sim_file);
-  //TF1 *fit_inel = nullptr;
-  //inelFile->GetObject("fit_inel", fit_inel);
-  //h_fit_inel = dynamic_cast<TH1F*>(fit_inel->GetHistogram());
-  //h_fit_inel = fit_inel->GetHistogram();
-
-  //h_fit_inel->Draw();
-
   TFile *polFile = TFile::Open(pol_func_file);
   TF1 *fitp = nullptr;
   TF1 *fitn = nullptr;
   polFile->GetObject("fitp", fitp);
   polFile->GetObject("fitn", fitn);
 
-  //TFile *N2File = TFile::Open(N2_dilution_file);
-  //TH1D *hN2dilution_p = nullptr;
-  //N2File->GetObject("hN2dilution_p", hN2dilution_p);
-
-  //std::cout << "sqrt(n) error " << h_simIN_dx->GetBinError(250) << std::endl;
-  //std::cout << "Get Sumw2 Error: " << h_simIN_dx->GetSumw2() << std::endl;
-
   //******************************************************
 
   //Normalize each distribution using the sum of the dataset
   double scale = h_data_dx->Integral();
-  //h_data_dx->Scale(1.0/h_data_dx->Integral());
   h_data_dx->Scale(1.0/scale);
   h_pos_hel_dx->Scale(1.0/h_pos_hel_dx->Integral());
   h_neg_hel_dx->Scale(1.0/h_neg_hel_dx->Integral());
   h_sim_proton_dx->Scale(1.0/h_sim_proton_dx->Integral());
   h_sim_neutron_dx->Scale(1.0/h_sim_neutron_dx->Integral());
   h_simIN_dx->Scale(1.0/h_simIN_dx->Integral());
-  //h_fit_inel->Scale(1.0/h_fit_inel->Integral());
 
   int nbins = h_data_dx->GetNbinsX();
   double xmin = h_data_dx->GetXaxis()->GetBinLowEdge(1);
@@ -457,14 +487,14 @@ void SimDataComp(const char *cutFlag, int kin)
   //FitFunc->SetParLimits(5,-0.3,2.0);  // background shift
 
   //----- GEN4a -----
-  double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
-  FitFunc->SetParameters(startpar);
-  FitFunc->SetParLimits(0,0.001,5.0);   // proton scale
-  FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
-  FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
-  FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
-  FitFunc->SetParLimits(4,0.001,5.0);   // background scale
-  FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
+  //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
+  //FitFunc->SetParameters(startpar);
+  //FitFunc->SetParLimits(0,0.001,5.0);   // proton scale
+  //FitFunc->SetParLimits(1,-1.0,1.0);  // proton shift
+  //FitFunc->SetParLimits(2,0.001,5.0);   // neutron scale
+  //FitFunc->SetParLimits(3,-0.1,0.1);  // neutron shift
+  //FitFunc->SetParLimits(4,0.001,5.0);   // background scale
+  //FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
 
   //----- GEN4b -----
   //double startpar[] = {0.2,-0.5,0.1,-0.7,0.4,-1.0};
@@ -475,6 +505,15 @@ void SimDataComp(const char *cutFlag, int kin)
   //FitFunc->SetParLimits(3,-0.01,0.01);  // neutron shift
   //FitFunc->SetParLimits(4,0.001,5.0);   // background scale
   //FitFunc->SetParLimits(5,-0.5,0.5);   // background shift
+
+  double startpar[] = {1.0,-0.5,0.5,-0.7,0.1,-1.0};
+  FitFunc->SetParameters(startpar);
+  FitFunc->SetParLimits(0,sp_min,sp_max);    // proton scale
+  FitFunc->SetParLimits(1,shp_min,shp_max);  // proton shift
+  FitFunc->SetParLimits(2,sn_min,sn_max);    // neutron scale
+  FitFunc->SetParLimits(3,shn_min,shn_max);  // neutron shift
+  FitFunc->SetParLimits(4,sb_min,sb_max);    // background scale
+  FitFunc->SetParLimits(5,shb_min,shb_max);  // background shift
 
   h_data_dx->Fit(FitFunc,"S0","",xmin,xmax);
 
@@ -487,17 +526,13 @@ void SimDataComp(const char *cutFlag, int kin)
 
   TH1D* shifted_h_sim_proton_dx = (TH1D*)h_sim_proton_dx->Clone("shifted_h_sim_proton_dx");
   shifted_h_sim_proton_dx->Reset("ICESM");
-  //shifted_h_sim_proton_dx->Sumw2();
 
   TH1D* shifted_h_sim_neutron_dx = (TH1D*)h_sim_neutron_dx->Clone("shifted_h_sim_neutron_dx");
   shifted_h_sim_neutron_dx->Reset("ICESM");
-  //shifted_h_sim_neutron_dx->Sumw2();
 
   //*****************************************
   TH1D* shifted_h_simIN_dx = (TH1D*)h_simIN_dx->Clone("shifted_h_simIN_dx");
-  //TH1D* shifted_h_simIN_dx = (TH1D*)h_fit_inel->Clone("shifted_h_simIN_dx");
   shifted_h_simIN_dx->Reset("ICESM");
-  //shifted_h_simIN_dx->Sumw2();
 
   for(int i =1; i <= nbins; i++)
   {
@@ -552,15 +587,7 @@ void SimDataComp(const char *cutFlag, int kin)
   TCanvas *step1 = new TCanvas("step1","testing",100,100,1500,500);
   step1->cd();
   scaled_h_sim_nucleons->Draw("HIST");
-
-  //fout->WriteObject(&scaled_h_sim_nucleons, "scaled_h_sim_nucleons");
   scaled_h_sim_nucleons->Write();
-
-  //TH1D* scaled_hN2dilution = (TH1D*)hN2dilution_p->Clone("scaled_hN2dilution");
-  //scaled_hN2dilution->SetLineColor(kRed); //line, marker, fill
-  //scaled_hN2dilution->Reset("ICESM");
-
-  //scaled_hN2dilution->Multiply(scaled_h_sim_nucleons);
 
   //Create residual and probability plots
 
@@ -645,8 +672,6 @@ void SimDataComp(const char *cutFlag, int kin)
     double c_n_err   = shifted_h_sim_neutron_dx->GetBinError(bin);
     double c_bg      = shifted_h_simIN_dx->GetBinContent(bin); //Backgrounds with asymmetry contributions
     double c_bg_err  = shifted_h_simIN_dx->GetBinError(bin);
-    //double c_dil     = scaled_hN2dilution->GetBinContent(bin); //Backgrounds with no asymmetry contribution
-    //double c_dil_err = scaled_hN2dilution->GetBinError(bin);
 
     double P_tot = c_p + c_n + c_bg; // + c_dil;
 
@@ -670,11 +695,6 @@ void SimDataComp(const char *cutFlag, int kin)
       P_n_err  = TMath::Sqrt( (c_bg+c_p)*(c_bg+c_p)*c_n_err*c_n_err + c_n*c_n*c_p_err*c_p_err + c_n*c_n*c_bg_err*c_bg_err + c_n*c_n ) / ( (c_p+c_n+c_bg)*(c_p+c_n+c_bg) );
       P_bg_err = TMath::Sqrt( (c_n+c_p)*(c_n+c_p)*c_bg_err*c_bg_err + c_bg*c_bg*c_p_err*c_p_err + c_bg*c_bg*c_p_err*c_p_err + c_bg*c_bg ) / ( (c_p+c_n+c_bg)*(c_p+c_n+c_bg) );
 
-      //P_p_err  = TMath::Sqrt( (c_n+c_bg+c_dil)*(c_n+c_bg+c_dil)*c_p_err*c_p_err + c_p*c_p*c_n_err*c_n_err + c_p*c_p*c_bg_err*c_bg_err + c_p*c_p*c_dil_err*c_dil_err ) / ( (c_p+c_n+c_bg+c_dil)*(c_p+c_n+c_bg+c_dil) );
-      //P_n_err  = TMath::Sqrt( (c_bg+c_p+c_dil)*(c_bg+c_p+c_dil)*c_n_err*c_n_err + c_n*c_n*c_p_err*c_p_err + c_n*c_n*c_bg_err*c_bg_err + c_n*c_n*c_dil_err*c_dil_err ) / ( (c_p+c_n+c_bg+c_dil)*(c_p+c_n+c_bg+c_dil) );
-      //P_bg_err = TMath::Sqrt( (c_n+c_p+c_dil)*(c_n+c_p+c_dil)*c_bg_err*c_bg_err + c_bg*c_bg*c_p_err*c_p_err + c_bg*c_bg*c_p_err*c_p_err + c_bg*c_bg*c_dil_err*c_dil_err ) / ( (c_p+c_n+c_bg+c_dil)*(c_p+c_n+c_bg+c_dil) );
-
-
     }//end if total probability is nonzero
 
     //std::cout << "Proton probability: " << P_p << std::endl;
@@ -695,7 +715,6 @@ void SimDataComp(const char *cutFlag, int kin)
   h_fullProb        -> SetEntries(totalentries);
 
   double pol_combo = pol_beam * pol_targ;
-  //h_fullProb->Add(hN2dilution_p,-1.0);
   h_fullProb->Add(h_prob_bckgrnd_dx,-1.0);
 
   TCanvas *step3 = new TCanvas("step3","1 - (Background Prob)",100,100,1500,500);
@@ -705,10 +724,6 @@ void SimDataComp(const char *cutFlag, int kin)
   //Apply effective nucleon polarization and beam+target polarization
   h_prob_proton_dx  -> Multiply(fitp, pol_combo);
   h_prob_neutron_dx -> Multiply(fitn, pol_combo);
-
-  //Subtract off dilution
-  //h_prob_proton_dx  -> Divide(h_fullProb);
-  //h_prob_neutron_dx -> Divide(h_fullProb);
 
   TCanvas *step5 = new TCanvas("step5","Nucleon Probability Scaled by Polarization and Dilution",100,100,1500,500);
   step5->Divide(1,2);
@@ -790,10 +805,6 @@ void SimDataComp(const char *cutFlag, int kin)
   h_data_dx->Draw("E SAMES");
   h_data_dx->GetXaxis()->SetTitle("dx [m]");
 
-  //h_total_dx->Write();
-  //shifted_h_simIN_dx->Write();
-  //shifted_h_sim_proton_dx->Write();
-  //shifted_h_sim_neutron_dx->Write();
   h_data_dx->Write();
 
   auto legend = new TLegend(0.55,0.70,0.99,0.99);
@@ -811,8 +822,6 @@ void SimDataComp(const char *cutFlag, int kin)
   h_resid->GetXaxis()->SetTitle("dx [m]");
   h_resid->GetYaxis()->SetTitle("Residuals (Data - Fit)");
 
-  //h_resid->Write();
-
   c1->cd();  // c1 is the TCanvas
   TPad *pad5 = new TPad("all","all",0,0,1,1);
   pad5->SetFillStyle(4000);  // transparent
@@ -824,7 +833,6 @@ void SimDataComp(const char *cutFlag, int kin)
 
   TCanvas *c2 = new TCanvas("c2","Probabilities",100,100,1500,500);
   c2->Divide(3,1);
-
   c2->cd(1);
   h_prob_proton_dx->Draw();
   c2->cd(2);
@@ -832,23 +840,10 @@ void SimDataComp(const char *cutFlag, int kin)
   c2->cd(3);
   h_prob_bckgrnd_dx->Draw();
 
-  //h_prob_proton_dx->Write();
-  //h_prob_neutron_dx->Write();
-  //h_prob_bckgrnd_dx->Write();
-
   TCanvas *c3 = new TCanvas("c3","Asymmetry Fit",100,100,800,500);
-  //c3->Divide(3,1);
   c3->cd();
   gStyle->SetOptStat(0);
   c3->Update();
-
-  //h_pos_hel_dx->Draw("E");
-  //h_neg_hel_dx->Draw("E SAMES");
-  //auto legendHEL = new TLegend(0.7,0.8,0.99,0.99);
-  //legendHEL->SetTextSize(0.03);
-  //legendHEL->AddEntry(h_pos_hel_dx,"Positive Helicity","lep");
-  //legendHEL->AddEntry(h_neg_hel_dx,"Negative Helicity","lep");
-  //legendHEL->Draw();
 
   h_pos_hel_dx->Write();
   h_neg_hel_dx->Write();
@@ -865,26 +860,6 @@ void SimDataComp(const char *cutFlag, int kin)
   hAsym->Write();
   AsymFitFunc->Write();
 
-  //c3->cd(3);
-  //scaled_proton_prob->SetTitle("Scaled Probabilities");
-  //gPad->DrawFrame(dx_min_d, -0.05, dx_max_d, 0.1);
-  //scaled_neutron_prob->SetLineColor(kBlue);
-  //scaled_neutron_prob->Draw("E SAME");
-  //scaled_proton_prob->SetLineColor(kRed);
-  //scaled_proton_prob->Draw("E SAME");
-  //scaled_bckgrnd_prob->SetLineColor(kGreen);
-  //scaled_bckgrnd_prob->Draw("E SAME");
-  //auto legendProb = new TLegend(0.7,0.8,0.9,0.9);
-  //legendProb->SetTextSize(0.02);
-  //legendProb->AddEntry(scaled_proton_prob, "Proton", "l");
-  //legendProb->AddEntry(scaled_neutron_prob, "Neutron", "l");
-  //legendProb->AddEntry(scaled_bckgrnd_prob, "Background", "l");
-  //legendProb->Draw();
-
-  //scaled_neutron_prob->Write();
-  //scaled_proton_prob->Write();
-  //scaled_bckgrnd_prob->Write();
-
   TCanvas *c4 = new TCanvas("c4","Asymmetry",100,100,1000,1000);
   c4->Divide(3,1);
   c4->cd(1);
@@ -899,10 +874,6 @@ void SimDataComp(const char *cutFlag, int kin)
   shifted_h_simIN_dx->Draw("E");
   gStyle->SetOptStat(11001111);
   gPad->Update();
-
-  //shifted_h_sim_proton_dx->Write();
-  //shifted_h_sim_neutron_dx->Write();
-  //shifted_h_simIN_dx->Write();
 
   TCanvas *c5 = new TCanvas("c5","AsymmetryHistOperator",100,100,1000,1000);
   c5->cd();
