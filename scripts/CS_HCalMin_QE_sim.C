@@ -142,23 +142,23 @@ void CS_HCalMin_QE_sim(const char *kinematic, int kin)
     IHWP_flip = -1;
     std::cout << "\nYou are replaying GEN4b!\n";
   }
-  else
-  {
-    optics_valid_min = -2.0;
-    optics_valid_max = 2.0;
-    coin_mean = 0.0;
-    coin_sigma = 400.0;
-    hcal_e_min = 0.05;
-    he3pol_min = 15.0;
-    dy_hcal_min = -2.0;
-    dy_hcal_max = 2.0;
-    W2_min = -2.0;
-    W2_max = 4.0;
-    EovP_bound = 0.3;
-    hcal_min = 0.025;
-    IHWP_flip = 1;
-    std::cout << "\nWhatever you are replaying does not have the proper cuts applied...\n";
-  }
+  //else
+  //{
+    //optics_valid_min = -2.0;
+    //optics_valid_max = 2.0;
+    //coin_mean = 0.0;
+    //coin_sigma = 400.0;
+    //hcal_e_min = 0.05;
+    //he3pol_min = 15.0;
+    //dy_hcal_min = -2.0;
+    //dy_hcal_max = 2.0;
+    //W2_min = -2.0;
+    //W2_max = 4.0;
+    //EovP_bound = 0.3;
+    //hcal_min = 0.025;
+    //IHWP_flip = 1;
+    //std::cout << "\nWhatever you are replaying does not have the proper cuts applied...\n";
+  //}
 
   //Scan through all the entries in the TChain T
   //If the rootfiles are empty or don't exist, there will be 0 entries
