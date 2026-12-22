@@ -199,7 +199,7 @@ void SimDataComp(const char *cutFlag, int kin)
     numberBins = 200;
     asymBinning = 90;
     sp_min = 0.001;
-    sp_max = 5.0;
+    sp_max = 10.0;
     shp_min = -1.0;
     shp_max = 1.0;
     sn_min = 0.001;
