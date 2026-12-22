@@ -96,8 +96,8 @@ void QE_sim(const char *kinematic)
     //if(e_kine_W2<1.6 && e_kine_W2>0.4 && bb_ps_e>0.2 && abs(((bb_ps_e+bb_sh_e)/bb_tr_p)-1.0)<0.3 && abs(bb_tr_vz)<0.27 && sbs_hcal_e>0.025 && abs(dy_hcal)<0.88)
     //GEN3
     //if(e_kine_W2>-1.0 && e_kine_W2<1.6 && bb_ps_e>0.2 && abs(((bb_ps_e+bb_sh_e)/bb_tr_p)-1)<0.3 && abs(bb_tr_vz)<0.27 && sbs_hcal_e>0.025 && abs(dy_hcal)<0.7)
-
-    if(e_kine_W2>-1.0 && e_kine_W2<1.6 && bb_ps_e>0.2 && abs(((bb_ps_e+bb_sh_e)/bb_tr_p)-1)<0.3 && abs(bb_tr_vz)<0.27 && sbs_hcal_e>0.025 && abs(dy_hcal)<0.7)
+    //GEN4
+    if(e_kine_W2>0.4 && e_kine_W2<1.3 && bb_ps_e>0.2 && abs(((bb_ps_e+bb_sh_e)/bb_tr_p)-1)<0.2 && abs(bb_tr_vz)<0.27 && sbs_hcal_e>0.28 && dy_hcal<0.5 && dy_hcal>-0.5)
     {
       h_dx->Fill(dx_hcal,weight_hcal);
       h_dy->Fill(dy_hcal,weight_hcal);
